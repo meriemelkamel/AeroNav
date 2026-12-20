@@ -43,7 +43,8 @@ npm run dev                                         # http://localhost:5173
 Express sert l'application compilée et relaie `/api` vers FastAPI ; l'adresse se règle avec `API_URL`.
 
 **Un seul conteneur (site + API) :** `docker build -t aeronav . && docker run -p 7860:7860 --env-file .env aeronav`, puis
-ouvrir http://localhost:7860. C'est la version déployée sur Hugging Face Spaces.
+ouvrir http://localhost:7860. C'est la version déployée sur Render. `AERONAV_CTX_CACHE` (1 dans l'image, 16 par défaut) fixe le nombre de graphes
+de routage gardés en mémoire, environ 110 Mo chacun.
 
 ### Fonctionnement sans Neo4j
 

@@ -13,7 +13,7 @@ from src.routing import SCENARIOS
 from src.compliance import check_route, alerts, n_violations, save_leg_result, update_route_kpis, save_free_route
 from src.pipeline import optimize_rotation, optimize_circuit
 from src.schedule import to_min
-from ..core import kg, ro, compute_lock, CTX, ROT, CIRC, SWEEP, apply_prices, route_payload, records, clean
+from ..core import kg, ro, compute_lock, CTX, ROT, CIRC, SWEEP, make_room, apply_prices, route_payload, records, clean
 from ..schemas import FlightRequest, SaveFlightRequest, SweepRequest, RotationRequest, CircuitRequest
 
 router = APIRouter(prefix="/api/optimize", tags=["optimisation"])
@@ -93,6 +93,7 @@ def save_flight(req: SaveFlightRequest):
 @router.post("/sweep")
 def sweep(req: SweepRequest):
     with compute_lock():
+        make_room()
         s = req.settings
         apply_prices(s)
         key = (req.aircraft, req.origin, req.dest) + s.key()
@@ -116,6 +117,7 @@ def _rotation_cache(req):
 @router.post("/rotation")
 def rotation(req: RotationRequest):
     with compute_lock():
+        make_room()
         s = req.settings
         try:
             cache = _rotation_cache(req)
@@ -154,12 +156,15 @@ def rotation(req: RotationRequest):
 @router.post("/circuit")
 def circuit(req: CircuitRequest):
     with compute_lock():
+        make_room()
         s = req.settings
         apply_prices(s)
 
         def build():
             r = optimize_circuit(kg(), ro(), req.route_id, season=s.season, save=False, disabled=s.disabled,
                                  avoid_cb=s.avoid_cb, fuel_price=s.fuel_price, time_cost=s.time_cost)
+            if r.get("ctx") is not None:
+                r["ctx"].release()
             return r.get("matrix"), r.get("ctx"), r
         M, ctx, first = CIRC.get((req.route_id,) + s.key(), build)
         if M is None:

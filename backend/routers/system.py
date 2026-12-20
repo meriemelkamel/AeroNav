@@ -1,4 +1,5 @@
 """État de la connexion et métadonnées pour l'interface."""
+import os
 from fastapi import APIRouter
 from src import config as C
 from src.queries import q
@@ -14,7 +15,7 @@ LABELS = ["Aircraft", "Airport", "Route", "Leg", "Regulation", "Constraint", "We
 def health():
     g = kg()
     counts = {lbl: int(g.run(f"MATCH (n:{lbl}) RETURN count(n) AS n").iloc[0, 0]) for lbl in LABELS}
-    return dict(status="ok", counts=counts)
+    return dict(status="ok", version=os.environ.get("RENDER_GIT_COMMIT", "")[:7], counts=counts)
 
 
 @router.get("/meta")

@@ -1,5 +1,6 @@
 """Ressources partagées de l'API : connexion Neo4j, optimiseur, caches et conversions JSON."""
 import math
+import os
 import threading
 from collections import OrderedDict
 
@@ -40,17 +41,29 @@ class LRU:
         if key in self.data:
             self.data.move_to_end(key)
             return self.data[key]
+        while len(self.data) >= self.size:  # place faite avant le calcul : limite le pic de mémoire
+            _, old = self.data.popitem(last=False)
+            if hasattr(old, "release"):
+                old.release()
         val = factory()
         self.data[key] = val
-        if len(self.data) > self.size:
-            self.data.popitem(last=False)
         return val
 
     def clear(self):
         self.data.clear()
 
 
-CTX, ROT, CIRC, SWEEP = LRU(16), LRU(8), LRU(8), LRU(8)
+# Chaque contexte de routage occupe ~110 Mo : AERONAV_CTX_CACHE=1 sur un hébergement à 512 Mo
+CTX = LRU(max(1, int(os.environ.get("AERONAV_CTX_CACHE", 16))))
+ROT, CIRC, SWEEP = LRU(8), LRU(8), LRU(8)
+
+
+def make_room():
+    """Mémoire réduite : libère le dernier contexte de vol avant un calcul qui construit les siens."""
+    if CTX.size == 1:
+        for c in CTX.data.values():
+            c.release()
+        CTX.clear()
 
 
 def clean(v):

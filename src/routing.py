@@ -90,6 +90,12 @@ class Context:
     def mi(self, mach):
         return int(np.argmin(np.abs(np.array(self.machs) - mach)))
 
+    def release(self):
+        """Libère le graphe pondéré (~110 Mo) une fois les routes calculées ; le reste du contexte demeure."""
+        if self.G is not None:
+            self.G.clear()
+        self.G, self.seg_cache = None, {}
+
 
 class RouteOptimizer:
     def __init__(self, kg):
@@ -537,6 +543,7 @@ class RouteOptimizer:
                     out.append(dict(fl=fl, mach=m, **{k: r["totals"][k] for k in
                                     ["block_min", "fuel_kg", "co2_kg", "cost_eur", "turbulence_min",
                                      "dist_km", "avg_wind_kt"]}, route=r))
+            ctx.release()
         df = pd.DataFrame(out)
         return mark_pareto(df, "block_min", "fuel_kg") if len(df) else df
 

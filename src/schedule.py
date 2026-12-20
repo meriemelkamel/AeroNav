@@ -70,6 +70,7 @@ def leg_options(ro, rotation_df, fl=350, weights=None, **kw):
             t = r["totals"]
             rows.append(dict(flight=f.id, mach=m, block_min=t["block_min"], fuel_kg=t["fuel_kg"],
                              co2_kg=t["co2_kg"], dist_km=t["dist_km"], co2_price=ctx.co2_price))
+        ctx.release()
     return pd.DataFrame(rows), routes
 
 
