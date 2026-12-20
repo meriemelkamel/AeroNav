@@ -1,0 +1,11 @@
+experience,cas,saison,sans_graphe_cout_eur,avec_graphe_cout_eur,sans_graphe_violations,avec_graphe_violations,detail
+A. Routage,VOL_CDG_JFK,ete,62216,62216.0,0,0,
+A. Routage,VOL_JFK_CDG,ete,56160,56160.0,0,0,
+A. Routage,VOL_CDG_DXB,ete,50762,52769.0,4,0,"Interdiction de pénétrer dans AS_IRN, Interdiction de pénétrer dans AS_IRQ, Interdiction de pénétrer dans AS_SYR, Évitement des orages (cumulonimbus)"
+A. Routage,VOL_CDG_DXB_A388,ete,77437,80536.0,4,0,"Interdiction de pénétrer dans AS_IRN, Interdiction de pénétrer dans AS_IRQ, Interdiction de pénétrer dans AS_SYR, Évitement des orages (cumulonimbus)"
+A. Routage,VOL_CDG_JFK_A320,ete,35046,,5,0,"sans graphe : route proposée mais illégale (Capacité des réservoirs, Rayon d'action, Distance maximale au dégagement (ETOPS), Approbation NAT HLA obligatoire, Masse au décollage maximale) ; avec graphe : vol refusé"
+B. Rotation (retard 40 €/min),L5 +15 min,ete,30169,30169.0,0,0,
+B. Rotation (retard 40 €/min),L5 +25 min,ete,70969,30982.0,1,0,arrivée après le couvre-feu -> déroutement
+B. Rotation (retard 40 €/min),L6 +5 min,ete,29727,29727.0,0,0,
+B. Rotation (retard 40 €/min),L6 +10 min,ete,29865,29865.0,0,0,
+C. Circuit,planning sans règles du graphe,ete,58421,58421.0,2,0,départs hors plage 08:00-20:00 / arrivées pendant un couvre-feu

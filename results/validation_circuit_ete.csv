@@ -1,0 +1,3 @@
+circuit,saison,scenario,ordre,carburant_kg,co2_kg,cout_vols_eur,inconfort,distance_km,duree_totale_h
+CIRCUIT_MED,ete,Ordre optimisé (CP-SAT),LFPO → LIRF → LGAV → HECA → DTTA → GMMX → LPPT → LFPO,39441,124634,58421,37,9395,170.1
+CIRCUIT_MED,ete,Ordre du catalogue,LFPO → LIRF → LPPT → LGAV → DTTA → HECA → GMMX → LFPO,58850,185965,89153,22,15078,173.0

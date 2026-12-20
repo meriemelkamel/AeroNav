@@ -1,0 +1,16 @@
+regulation,target_type,target
+REG_CZ_UKR,Airspace,AS_UKR
+REG_EU_RUS,Airspace,AS_RUS
+REG_EU_RUS,Airspace,AS_RUS_KGD
+REG_EU_BLR,Airspace,AS_BLR
+REG_CZ_LBY,Airspace,AS_LBY
+REG_CZ_SYR,Airspace,AS_SYR
+REG_CZ_IRQ,Airspace,AS_IRQ
+REG_CZ_IRN,Airspace,AS_IRN
+REG_NAT_HLA,Airspace,AS_NAT_HLA
+REG_CURFEW_ORY,Airport,LFPO
+REG_CURFEW_FRA,Airport,EDDF
+REG_EU_ETS,AirportGroup,EEA
+REG_EU261,AirportGroup,EEA
+REG_ATFM,AirportGroup,EEA
+REG_CORSIA,AirportGroup,NON_EEA

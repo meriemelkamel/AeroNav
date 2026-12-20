@@ -1,0 +1,4 @@
+code,openap_code,mdd,runway_req_m,etops_min,oei_speed_kt,nat_hla,rvsm,mach_options,lto_fuel_kg,taxi_min,operator_region
+A320,a320,0.81,2100,60,380,False,True,0.72;0.74;0.76;0.78;0.8,900,20,EU
+A359,a359,0.89,2700,180,420,True,True,0.81;0.83;0.85;0.87,2800,25,EU
+A388,a388,0.89,3000,0,440,True,True,0.82;0.84;0.85;0.87,4500,25,EU

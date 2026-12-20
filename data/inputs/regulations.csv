@@ -1,0 +1,22 @@
+id,name,category,authority,hard,parameter,description
+REG_CZ_UKR,Fermeture de l'espace aérien ukrainien,FERMETURE,EASA CZIB / autorités ukrainiennes,True,,Survol interdit à tous les niveaux (conflit armé).
+REG_EU_RUS,Interdiction de survol de la Russie (transporteurs UE),FERMETURE,Russie / UE (mesures réciproques),True,,Les transporteurs de l'UE ne peuvent pas survoler l'espace aérien russe.
+REG_EU_BLR,Interdiction de survol du Bélarus,FERMETURE,Conseil de l'UE,True,,Interdiction pour les transporteurs de l'UE de survoler le Bélarus.
+REG_CZ_LBY,Zone de conflit Libye,FERMETURE,EASA CZIB,True,,Recommandation de ne pas opérer dans l'espace aérien libyen (traitée comme contrainte dure).
+REG_CZ_SYR,Zone de conflit Syrie,FERMETURE,EASA CZIB,True,,Recommandation de ne pas opérer dans l'espace aérien syrien.
+REG_CZ_IRQ,Zone de conflit Irak,FERMETURE,EASA CZIB,True,,Recommandation de ne pas opérer dans l'espace aérien irakien (scénario).
+REG_CZ_IRN,Zone de conflit Iran,FERMETURE,EASA CZIB,True,,Recommandation de ne pas opérer dans l'espace aérien iranien (scénario).
+REG_NAT_HLA,Approbation NAT HLA,EQUIPEMENT,OACI Doc 7030 / NAT Doc 007,True,nat_hla,"Seuls les avions approuvés (navigation de précision, RVSM, liaison de données) peuvent voler en NAT HLA entre FL285 et FL420."
+REG_RVSM,Espacement vertical réduit (RVSM),EQUIPEMENT,OACI,True,rvsm,"Entre FL290 et FL410, l'avion doit être approuvé RVSM."
+REG_ETOPS,ETOPS / EDTO (bimoteurs),DISTANCE_DEGAGEMENT,OACI Annexe 6 / EASA,True,etops_min,Un bimoteur doit rester à moins de N minutes (vitesse sur un moteur) d'un aérodrome de dégagement adéquat.
+REG_RUNWAY,Compatibilité piste,AEROPORT,Manuel de vol (performances),True,runway_req_m,La piste la plus longue doit être supérieure à la distance de décollage requise par le type d'avion.
+REG_CURFEW_ORY,Couvre-feu Paris-Orly,COUVRE_FEU,Arrêté ministériel,True,23:30-06:00,Aucun mouvement entre 23 h 30 et 6 h 00 (heure locale).
+REG_CURFEW_FRA,Restriction de nuit Francfort,COUVRE_FEU,Autorités allemandes,True,23:00-05:00,Pas de vols réguliers entre 23 h 00 et 5 h 00 (heure locale).
+REG_EU_ETS,Système d'échange de quotas UE (EU ETS),ENVIRONNEMENT,Directive 2003/87/CE,False,co2_price,Les émissions de CO2 des vols intra-EEE doivent être couvertes par des quotas.
+REG_CORSIA,CORSIA (compensation internationale),ENVIRONNEMENT,OACI,False,corsia_price,Compensation des émissions des vols internationaux hors EEE.
+REG_EU261,Droits des passagers (règlement CE 261/2004),PASSAGERS,UE,False,180,Indemnisation forfaitaire si retard à l'arrivée d'au moins 3 heures.
+REG_AFM,Limitations de certification (manuel de vol),CERTIFICATION,EASA CS-25 / constructeur,True,,"Masse maximale au décollage, capacité carburant, rayon d'action, plafond."
+REG_FUEL,Politique carburant (réserves),CARBURANT,EASA Air Ops,True,,Carburant de route + 5 % de contingence + attente 30 min + dégagement (modèle simplifié).
+REG_GROUND_OPS,Temps d'escale minimal,ESCALE,Manuel d'exploitation compagnie,True,,"Temps minimal entre l'arrivée et le départ suivant (réductible de 10 min au plus, avec surcoût)."
+REG_ATFM,Régulation des flux (créneaux ATC),CRENEAU,EUROCONTROL Network Manager,True,,Un vol régulé ne peut pas décoller avant son créneau (CTOT).
+REG_CIRCUIT,Conditions commerciales du circuit,CONTRAT,Contrat voyagiste,True,,Départs entre 08:00 et 20:00 locales ; durée de séjour minimale/maximale à chaque escale ; durée totale maximale.

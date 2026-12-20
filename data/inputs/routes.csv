@@ -1,0 +1,8 @@
+id,type,name,aircraft,pax,start_local,max_duration_h
+ROT_ORY_A320,ROTATION,Rotation journalière A320 basée à Orly,A320,170,,
+VOL_CDG_JFK,VOL,Paris-CDG → New York-JFK,A359,300,,
+VOL_JFK_CDG,VOL,New York-JFK → Paris-CDG,A359,300,,
+VOL_CDG_DXB,VOL,Paris-CDG → Dubaï,A359,300,,
+VOL_CDG_DXB_A388,VOL,Paris-CDG → Dubaï (A380),A388,480,,
+VOL_CDG_JFK_A320,VOL,Paris-CDG → New York-JFK en A320 (test de conformité),A320,170,,
+CIRCUIT_MED,CIRCUIT,Croisière aérienne Méditerranée (8 jours),A320,150,09:00,192.0

@@ -1,0 +1,374 @@
+[
+ {
+  "id": "WZ_CAT_NAT1",
+  "scenario": "WS_HIVER",
+  "type": "TURBULENCE_CAT",
+  "severity": 2,
+  "fl_min": 330,
+  "fl_max": 400,
+  "valid_from": "2026-12-15T06:00",
+  "valid_to": "2026-12-15T18:00",
+  "description": "Turbulence en air clair modérée sur le flanc nord du courant-jet",
+  "polygon": [
+   [
+    -48,
+    50.5
+   ],
+   [
+    -30,
+    51.5
+   ],
+   [
+    -22,
+    53.5
+   ],
+   [
+    -30,
+    55.5
+   ],
+   [
+    -48,
+    54.5
+   ]
+  ]
+ },
+ {
+  "id": "WZ_CAT_NAT2",
+  "scenario": "WS_HIVER",
+  "type": "TURBULENCE_CAT",
+  "severity": 1,
+  "fl_min": 330,
+  "fl_max": 400,
+  "valid_from": "2026-12-15T06:00",
+  "valid_to": "2026-12-15T18:00",
+  "description": "Turbulence faible sous le cœur du jet",
+  "polygon": [
+   [
+    -68,
+    41.5
+   ],
+   [
+    -56,
+    42
+   ],
+   [
+    -54,
+    45.5
+   ],
+   [
+    -66,
+    46
+   ]
+  ]
+ },
+ {
+  "id": "WZ_CB_BISCAY",
+  "scenario": "WS_HIVER",
+  "type": "ORAGE_CB",
+  "severity": 3,
+  "fl_min": 0,
+  "fl_max": 450,
+  "valid_from": "2026-12-15T09:00",
+  "valid_to": "2026-12-15T21:00",
+  "description": "Ligne orageuse (cumulonimbus) sur le golfe de Gascogne",
+  "polygon": [
+   [
+    -8.5,
+    44.0
+   ],
+   [
+    -2.5,
+    44.5
+   ],
+   [
+    -1.5,
+    46.5
+   ],
+   [
+    -6.0,
+    47.8
+   ],
+   [
+    -9.0,
+    46.5
+   ]
+  ]
+ },
+ {
+  "id": "WZ_CB_MED",
+  "scenario": "WS_HIVER",
+  "type": "ORAGE_CB",
+  "severity": 3,
+  "fl_min": 0,
+  "fl_max": 450,
+  "valid_from": "2026-12-15T12:00",
+  "valid_to": "2026-12-16T00:00",
+  "description": "Cellules orageuses au sud de la Sardaigne",
+  "polygon": [
+   [
+    7.8,
+    38.3
+   ],
+   [
+    10.6,
+    37.9
+   ],
+   [
+    11.6,
+    39.0
+   ],
+   [
+    10.6,
+    40.6
+   ],
+   [
+    8.0,
+    40.4
+   ]
+  ]
+ },
+ {
+  "id": "WZ_MTW_ALPS",
+  "scenario": "WS_HIVER",
+  "type": "TURBULENCE_ONDE",
+  "severity": 2,
+  "fl_min": 300,
+  "fl_max": 400,
+  "valid_from": "2026-12-15T00:00",
+  "valid_to": "2026-12-15T23:59",
+  "description": "Ondes orographiques et turbulence au-dessus des Alpes",
+  "polygon": [
+   [
+    5.5,
+    45.0
+   ],
+   [
+    10.5,
+    45.5
+   ],
+   [
+    14.0,
+    46.3
+   ],
+   [
+    13.0,
+    47.8
+   ],
+   [
+    7.0,
+    47.6
+   ]
+  ]
+ },
+ {
+  "id": "WZ_CAT_STJ",
+  "scenario": "WS_HIVER",
+  "type": "TURBULENCE_CAT",
+  "severity": 2,
+  "fl_min": 350,
+  "fl_max": 410,
+  "valid_from": "2026-12-15T06:00",
+  "valid_to": "2026-12-15T18:00",
+  "description": "Turbulence associée au courant-jet subtropical (Égypte / mer Rouge)",
+  "polygon": [
+   [
+    29,
+    26.5
+   ],
+   [
+    37,
+    27
+   ],
+   [
+    39,
+    30.5
+   ],
+   [
+    31,
+    31.0
+   ]
+  ]
+ },
+ {
+  "id": "WZ_E_CB_IBERIA",
+  "scenario": "WS_ETE",
+  "type": "ORAGE_CB",
+  "severity": 3,
+  "fl_min": 0,
+  "fl_max": 450,
+  "valid_from": "2026-07-15T12:00",
+  "valid_to": "2026-07-15T23:00",
+  "description": "Orages de chaleur sur l'Aragon et l'est de l'Espagne",
+  "polygon": [
+   [
+    -2.5,
+    39.0
+   ],
+   [
+    1.0,
+    39.5
+   ],
+   [
+    1.5,
+    42.0
+   ],
+   [
+    -1.5,
+    42.5
+   ],
+   [
+    -2.8,
+    41.0
+   ]
+  ]
+ },
+ {
+  "id": "WZ_E_CB_BALKANS",
+  "scenario": "WS_ETE",
+  "type": "ORAGE_CB",
+  "severity": 3,
+  "fl_min": 0,
+  "fl_max": 450,
+  "valid_from": "2026-07-15T12:00",
+  "valid_to": "2026-07-16T00:00",
+  "description": "Ligne orageuse sur les Balkans",
+  "polygon": [
+   [
+    17,
+    42
+   ],
+   [
+    22.5,
+    42.3
+   ],
+   [
+    23.5,
+    45.0
+   ],
+   [
+    19,
+    45.8
+   ],
+   [
+    16.5,
+    44.3
+   ]
+  ]
+ },
+ {
+  "id": "WZ_E_CB_BAVIERE",
+  "scenario": "WS_ETE",
+  "type": "ORAGE_CB",
+  "severity": 3,
+  "fl_min": 0,
+  "fl_max": 450,
+  "valid_from": "2026-07-15T13:00",
+  "valid_to": "2026-07-15T21:00",
+  "description": "Orages sur le sud de l'Allemagne",
+  "polygon": [
+   [
+    8.5,
+    47.6
+   ],
+   [
+    13,
+    47.8
+   ],
+   [
+    13.2,
+    49.2
+   ],
+   [
+    9,
+    49.3
+   ]
+  ]
+ },
+ {
+  "id": "WZ_E_CAT_NAT",
+  "scenario": "WS_ETE",
+  "type": "TURBULENCE_CAT",
+  "severity": 1,
+  "fl_min": 330,
+  "fl_max": 400,
+  "valid_from": "2026-07-15T06:00",
+  "valid_to": "2026-07-15T18:00",
+  "description": "Turbulence faible près du courant-jet estival",
+  "polygon": [
+   [
+    -45,
+    54
+   ],
+   [
+    -25,
+    55
+   ],
+   [
+    -20,
+    58
+   ],
+   [
+    -42,
+    58.5
+   ]
+  ]
+ },
+ {
+  "id": "WZ_E_TURB_SAHARA",
+  "scenario": "WS_ETE",
+  "type": "TURBULENCE_CONVECTIVE",
+  "severity": 2,
+  "fl_min": 300,
+  "fl_max": 400,
+  "valid_from": "2026-07-15T10:00",
+  "valid_to": "2026-07-15T20:00",
+  "description": "Turbulence convective au-dessus du Sahara",
+  "polygon": [
+   [
+    0,
+    27
+   ],
+   [
+    14,
+    27
+   ],
+   [
+    15,
+    31
+   ],
+   [
+    1,
+    31.5
+   ]
+  ]
+ },
+ {
+  "id": "WZ_E_TURB_EGEE",
+  "scenario": "WS_ETE",
+  "type": "TURBULENCE_CAT",
+  "severity": 2,
+  "fl_min": 300,
+  "fl_max": 400,
+  "valid_from": "2026-07-15T06:00",
+  "valid_to": "2026-07-15T18:00",
+  "description": "Turbulence (vents étésiens) sur la mer Égée",
+  "polygon": [
+   [
+    23,
+    36.5
+   ],
+   [
+    27,
+    36.5
+   ],
+   [
+    27.5,
+    39.5
+   ],
+   [
+    23.5,
+    39.8
+   ]
+  ]
+ }
+]

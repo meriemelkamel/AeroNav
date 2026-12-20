@@ -1,0 +1,11 @@
+experience,cas,saison,sans_graphe_cout_eur,avec_graphe_cout_eur,sans_graphe_violations,avec_graphe_violations,detail
+A. Routage,VOL_CDG_JFK,hiver,68702,68702.0,0,0,
+A. Routage,VOL_JFK_CDG,hiver,49204,49204.0,0,0,
+A. Routage,VOL_CDG_DXB,hiver,48389,48337.0,3,0,"Interdiction de pénétrer dans AS_IRN, Interdiction de pénétrer dans AS_IRQ, Interdiction de pénétrer dans AS_SYR"
+A. Routage,VOL_CDG_DXB_A388,hiver,73779,73699.0,3,0,"Interdiction de pénétrer dans AS_IRN, Interdiction de pénétrer dans AS_IRQ, Interdiction de pénétrer dans AS_SYR"
+A. Routage,VOL_CDG_JFK_A320,hiver,38813,,4,0,"sans graphe : route proposée mais illégale (Capacité des réservoirs, Rayon d'action, Approbation NAT HLA obligatoire, Masse au décollage maximale) ; avec graphe : vol refusé"
+B. Rotation (retard 40 €/min),L5 +15 min,hiver,31026,31026.0,0,0,
+B. Rotation (retard 40 €/min),L5 +25 min,hiver,71826,31975.0,1,0,arrivée après le couvre-feu -> déroutement
+B. Rotation (retard 40 €/min),L6 +5 min,hiver,30445,30445.0,0,0,
+B. Rotation (retard 40 €/min),L6 +10 min,hiver,70645,30649.0,1,0,arrivée après le couvre-feu -> déroutement
+C. Circuit,planning sans règles du graphe,hiver,58131,58131.0,2,0,départs hors plage 08:00-20:00 / arrivées pendant un couvre-feu

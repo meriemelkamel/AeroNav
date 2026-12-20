@@ -1,0 +1,6 @@
+itineraire,avion,od,saison,orthodromie_violations,km_ref,km_opt,bloc_ref_min,bloc_opt_min,carb_ref_kg,carb_opt_kg,gain_carb_pct,gain_co2_kg,gain_cout_eur,inconfort_opt,inconfort_route_confort,surcout_confort_kg,meilleur_FL_mach,carb_meilleur_FL_mach_kg,violations_route_opt,temps_calcul_s,resultat
+VOL_CDG_JFK,A359,LFPG-KJFK,hiver,0.0,5835.0,6078.0,536.0,474.0,71470.0,62538.0,-12.5,-28224.0,-9748.0,0.0,0.0,0.0,FL390 M0.85,57193.0,0.0,30.5,
+VOL_JFK_CDG,A359,KJFK-LFPG,hiver,0.0,5843.0,5835.0,347.0,346.0,44919.0,44806.0,-0.3,-358.0,-124.0,127.0,0.0,1957.0,FL390 M0.83,42104.0,0.0,29.0,
+VOL_CDG_DXB,A359,LFPG-OMDB,hiver,3.0,5376.0,5376.0,352.0,352.0,43556.0,43556.0,0.0,0.0,0.0,47.0,0.0,728.0,FL390 M0.83,41622.0,0.0,25.8,
+VOL_CDG_DXB_A388,A388,LFPG-OMDB,hiver,3.0,5376.0,5376.0,352.0,352.0,73456.0,73456.0,0.0,0.0,0.0,47.0,0.0,1239.0,FL390 M0.84,71606.0,0.0,25.4,
+VOL_CDG_JFK_A320,A320,LFPG-KJFK,hiver,,,,,,,,,,,,,,,,,,Aucune route conforme (contraintes NAT HLA / ETOPS du graphe)

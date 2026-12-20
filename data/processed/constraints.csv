@@ -1,0 +1,28 @@
+id,source_type,source,name,type,subject,attribute,operator,value,unit,hard,description
+C_NO_ENTRY_UKR,Regulation,REG_CZ_UKR,Interdiction de pénétrer dans AS_UKR,ESPACE_INTERDIT,Leg,trajectoire,NOT_INTERSECTS,AS_UKR,,True,Aucun waypoint ni segment de la trajectoire dans l'espace aérien.
+C_NO_ENTRY_RUS,Regulation,REG_EU_RUS,Interdiction de pénétrer dans AS_RUS / AS_RUS_KGD,ESPACE_INTERDIT,Leg,trajectoire,NOT_INTERSECTS,AS_RUS;AS_RUS_KGD,,True,Aucun waypoint ni segment de la trajectoire dans l'espace aérien.
+C_NO_ENTRY_BLR,Regulation,REG_EU_BLR,Interdiction de pénétrer dans AS_BLR,ESPACE_INTERDIT,Leg,trajectoire,NOT_INTERSECTS,AS_BLR,,True,Aucun waypoint ni segment de la trajectoire dans l'espace aérien.
+C_NO_ENTRY_LBY,Regulation,REG_CZ_LBY,Interdiction de pénétrer dans AS_LBY,ESPACE_INTERDIT,Leg,trajectoire,NOT_INTERSECTS,AS_LBY,,True,Aucun waypoint ni segment de la trajectoire dans l'espace aérien.
+C_NO_ENTRY_SYR,Regulation,REG_CZ_SYR,Interdiction de pénétrer dans AS_SYR,ESPACE_INTERDIT,Leg,trajectoire,NOT_INTERSECTS,AS_SYR,,True,Aucun waypoint ni segment de la trajectoire dans l'espace aérien.
+C_NO_ENTRY_IRQ,Regulation,REG_CZ_IRQ,Interdiction de pénétrer dans AS_IRQ,ESPACE_INTERDIT,Leg,trajectoire,NOT_INTERSECTS,AS_IRQ,,True,Aucun waypoint ni segment de la trajectoire dans l'espace aérien.
+C_NO_ENTRY_IRN,Regulation,REG_CZ_IRN,Interdiction de pénétrer dans AS_IRN,ESPACE_INTERDIT,Leg,trajectoire,NOT_INTERSECTS,AS_IRN,,True,Aucun waypoint ni segment de la trajectoire dans l'espace aérien.
+C_NAT_HLA,Regulation,REG_NAT_HLA,Approbation NAT HLA obligatoire,EQUIPEMENT,Aircraft,nat_hla,==,true,,True,Requise si la trajectoire entre dans AS_NAT_HLA entre FL285 et FL420.
+C_RVSM,Regulation,REG_RVSM,Approbation RVSM,EQUIPEMENT,Aircraft,rvsm,==,true,,True,Requise entre FL290 et FL410.
+C_ETOPS,Regulation,REG_ETOPS,Distance maximale au dégagement (ETOPS),DISTANCE_DEGAGEMENT,Leg,temps_au_degagement_min,<=,Aircraft.etops_min,min,True,Calculée à la vitesse sur un moteur (Aircraft.oei_speed_kt) vers un aéroport compatible.
+C_RUNWAY,Regulation,REG_RUNWAY,Longueur de piste suffisante,PISTE,Airport,runway_m,>=,Aircraft.runway_req_m,m,True,Matérialisée par la relation (Aircraft)-[:COMPATIBLE_WITH]->(Airport).
+C_CURFEW_ORY,Regulation,REG_CURFEW_ORY,Couvre-feu Orly,COUVRE_FEU,Leg,heure_locale_mouvement,NOT_IN,23:30-06:00,hh:mm,True,Aucun décollage ni atterrissage pendant la plage.
+C_CURFEW_FRA,Regulation,REG_CURFEW_FRA,Restriction de nuit Francfort,COUVRE_FEU,Leg,heure_locale_mouvement,NOT_IN,23:00-05:00,hh:mm,True,Aucun vol régulier pendant la plage.
+C_MTOW,Regulation,REG_AFM,Masse au décollage maximale,MASSE,Leg,tow_kg,<=,Aircraft.mtow_kg,kg,True,
+C_FUEL_CAP,Regulation,REG_AFM,Capacité des réservoirs,CARBURANT,Leg,carburant_total_kg,<=,Aircraft.max_fuel_kg,kg,True,Carburant de route + réserves.
+C_RANGE,Regulation,REG_AFM,Rayon d'action,DISTANCE,Leg,dist_km,<=,Aircraft.range_km,km,True,
+C_CEILING,Regulation,REG_AFM,Plafond opérationnel,ALTITUDE,Leg,fl_ft,<=,Aircraft.ceiling_ft,ft,True,
+C_RESERVE,Regulation,REG_FUEL,Réserve de carburant réglementaire,CARBURANT,Leg,reserve_kg,>=,0.05*trip + 1.25 h de consommation,kg,True,Intégrée au calcul du carburant embarqué.
+C_TURNAROUND,Regulation,REG_GROUND_OPS,Temps d'escale minimal,TEMPS_ESCALE,Leg,dep - arr_precedent,>=,Airport.min_turnaround_min - reduction (<= 10),min,True,
+C_SLOT,Regulation,REG_ATFM,Respect du créneau ATC,CRENEAU,Leg,dep,>=,CTOT,hh:mm,True,
+C_DEP_WINDOW,Regulation,REG_CIRCUIT,Plage horaire de départ du circuit,FENETRE_HORAIRE,Leg,heure_locale_depart,IN,08:00-20:00,hh:mm,True,
+C_STAY,Regulation,REG_CIRCUIT,Durée de séjour aux escales,SEJOUR,Airport,duree_escale_h,IN,"[stay_min_h, stay_max_h] (circuit_stops.csv)",h,True,
+C_ETS_COST,Regulation,REG_EU_ETS,Coût des quotas CO2 (intra-EEE),COUT_ENVIRONNEMENT,Leg,co2_kg,COST,CO2_PRICE_EUR_PER_T,€/t,False,
+C_CORSIA_COST,Regulation,REG_CORSIA,Coût de compensation CORSIA,COUT_ENVIRONNEMENT,Leg,co2_kg,COST,CORSIA_PRICE_EUR_PER_T,€/t,False,
+C_EU261,Regulation,REG_EU261,Indemnisation des retards ≥ 3 h,COUT_PASSAGERS,Leg,retard_arrivee_min,COST_IF>=,180,min,False,250 / 400 / 600 € par passager selon la distance.
+C_WX_CB,WeatherZone,*ORAGE_CB,Évitement des orages (cumulonimbus),METEO_SECURITE,Leg,trajectoire,NOT_INTERSECTS,zones ORAGE_CB actives,,True,Contrainte de sécurité (désactivable dans le tableau de bord pour analyse).
+C_WX_TURB,WeatherZone,*TURBULENCE,Limiter l'exposition à la turbulence,METEO_CONFORT,Leg,turbulence_min,MIN,sévérité × minutes,min,False,Objectif de confort des passagers.

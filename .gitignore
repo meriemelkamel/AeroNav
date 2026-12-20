@@ -1,0 +1,38 @@
+# Secrets : identifiants Neo4j et clés d'API (modèle à copier : .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+Neo4j-*.txt
+credentials*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Graphe local : écritures en attente et fichiers temporaires
+data/local/pending.jsonl
+data/local/*.tmp
+data/kg_test_kuzu*
+data/kg_kuzu*
+data/processed/_kuzu/
+
+# Anciennes captures et copies
+poster_screenshots/
+* - Copie*
+*.zip
+*.log
+
+# Éditeurs / système
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

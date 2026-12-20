@@ -1,0 +1,8 @@
+circuit,airport,role,stay_min_h,stay_max_h,window_start_h,window_end_h,note,catalogue_seq
+CIRCUIT_MED,LFPO,BASE,0,0,,,Base : départ le jour 0 (heure de début et durée maximale dans routes.csv),0
+CIRCUIT_MED,LIRF,ESCALE,20,48,,,Rome,1
+CIRCUIT_MED,LGAV,ESCALE,20,48,48,108,Athènes : arrivée entre J2 et J4 (événement),3
+CIRCUIT_MED,HECA,ESCALE,20,48,,,Le Caire,5
+CIRCUIT_MED,DTTA,ESCALE,20,48,,,Tunis,4
+CIRCUIT_MED,GMMX,ESCALE,20,48,,,Marrakech,6
+CIRCUIT_MED,LPPT,ESCALE,20,48,,,Lisbonne,2

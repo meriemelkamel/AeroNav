@@ -1,0 +1,13 @@
+id,scenario,type,severity,fl_min,fl_max,valid_from,valid_to,description,wkt
+WZ_CAT_NAT1,WS_HIVER,TURBULENCE_CAT,2,330,400,2026-12-15T06:00,2026-12-15T18:00,Turbulence en air clair modérée sur le flanc nord du courant-jet,"POLYGON ((-48 50.5, -30 51.5, -22 53.5, -30 55.5, -48 54.5, -48 50.5))"
+WZ_CAT_NAT2,WS_HIVER,TURBULENCE_CAT,1,330,400,2026-12-15T06:00,2026-12-15T18:00,Turbulence faible sous le cœur du jet,"POLYGON ((-68 41.5, -56 42, -54 45.5, -66 46, -68 41.5))"
+WZ_CB_BISCAY,WS_HIVER,ORAGE_CB,3,0,450,2026-12-15T09:00,2026-12-15T21:00,Ligne orageuse (cumulonimbus) sur le golfe de Gascogne,"POLYGON ((-8.5 44, -2.5 44.5, -1.5 46.5, -6 47.8, -9 46.5, -8.5 44))"
+WZ_CB_MED,WS_HIVER,ORAGE_CB,3,0,450,2026-12-15T12:00,2026-12-16T00:00,Cellules orageuses au sud de la Sardaigne,"POLYGON ((7.8 38.3, 10.6 37.9, 11.6 39, 10.6 40.6, 8 40.4, 7.8 38.3))"
+WZ_MTW_ALPS,WS_HIVER,TURBULENCE_ONDE,2,300,400,2026-12-15T00:00,2026-12-15T23:59,Ondes orographiques et turbulence au-dessus des Alpes,"POLYGON ((5.5 45, 10.5 45.5, 14 46.3, 13 47.8, 7 47.6, 5.5 45))"
+WZ_CAT_STJ,WS_HIVER,TURBULENCE_CAT,2,350,410,2026-12-15T06:00,2026-12-15T18:00,Turbulence associée au courant-jet subtropical (Égypte / mer Rouge),"POLYGON ((29 26.5, 37 27, 39 30.5, 31 31, 29 26.5))"
+WZ_E_CB_IBERIA,WS_ETE,ORAGE_CB,3,0,450,2026-07-15T12:00,2026-07-15T23:00,Orages de chaleur sur l'Aragon et l'est de l'Espagne,"POLYGON ((-2.5 39, 1 39.5, 1.5 42, -1.5 42.5, -2.8 41, -2.5 39))"
+WZ_E_CB_BALKANS,WS_ETE,ORAGE_CB,3,0,450,2026-07-15T12:00,2026-07-16T00:00,Ligne orageuse sur les Balkans,"POLYGON ((17 42, 22.5 42.3, 23.5 45, 19 45.8, 16.5 44.3, 17 42))"
+WZ_E_CB_BAVIERE,WS_ETE,ORAGE_CB,3,0,450,2026-07-15T13:00,2026-07-15T21:00,Orages sur le sud de l'Allemagne,"POLYGON ((8.5 47.6, 13 47.8, 13.2 49.2, 9 49.3, 8.5 47.6))"
+WZ_E_CAT_NAT,WS_ETE,TURBULENCE_CAT,1,330,400,2026-07-15T06:00,2026-07-15T18:00,Turbulence faible près du courant-jet estival,"POLYGON ((-45 54, -25 55, -20 58, -42 58.5, -45 54))"
+WZ_E_TURB_SAHARA,WS_ETE,TURBULENCE_CONVECTIVE,2,300,400,2026-07-15T10:00,2026-07-15T20:00,Turbulence convective au-dessus du Sahara,"POLYGON ((0 27, 14 27, 15 31, 1 31.5, 0 27))"
+WZ_E_TURB_EGEE,WS_ETE,TURBULENCE_CAT,2,300,400,2026-07-15T06:00,2026-07-15T18:00,Turbulence (vents étésiens) sur la mer Égée,"POLYGON ((23 36.5, 27 36.5, 27.5 39.5, 23.5 39.8, 23 36.5))"

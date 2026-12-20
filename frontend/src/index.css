@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Toute l'interface est en rem : elle grandit avec l'écran (16 px, puis 17 et 18 px sur grand écran). */
+  html { font-size: 16px; }
+  @media (min-width: 1536px) { html { font-size: 17px; } }
+  @media (min-width: 1800px) { html { font-size: 18px; } }
+  body { @apply bg-[#fafafa] text-navy-900 font-sans antialiased; font-feature-settings: "tnum" 1, "cv11" 1; }
+  ::selection { @apply bg-brand-100 text-brand-900; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: #a1a1aa; }
+  :focus-visible { outline: 2px solid #a1a1aa; outline-offset: 2px; }
+}
+
+@layer components {
+  /* Cartes plates : bordure fine, pas d'ombre portée colorée */
+  .card { @apply relative rounded-xl border border-zinc-200 bg-white; }
+  .card-hover { @apply transition-colors hover:border-zinc-300; }
+  /* Anciennes surfaces « verre » : surfaces blanches simples (contrôles de carte, légendes) */
+  .glass { @apply border border-zinc-200 bg-white; }
+  .glass-light { @apply border border-zinc-200 bg-white/95; }
+
+  .btn { @apply inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand-900 text-white hover:bg-brand-800; }
+  .btn-flame { @apply btn bg-brand-900 text-white hover:bg-brand-800; }
+  .btn-navy { @apply btn border border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50; }
+  .btn-ghost { @apply btn text-zinc-700 hover:bg-zinc-100; }
+  .btn-glass { @apply btn border border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50; }
+  .btn-shine { }
+
+  .input { @apply h-9 w-full rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 hover:border-zinc-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+  .label { @apply mb-1.5 block text-xs font-medium text-zinc-500; }
+  .th { @apply whitespace-nowrap px-4 py-2.5 text-left text-[0.6875rem] font-medium uppercase tracking-wide text-zinc-500; }
+  .td { @apply whitespace-nowrap px-4 py-2.5 text-sm text-zinc-800; }
+  .chip-grad { @apply grid place-items-center rounded-lg bg-zinc-100 text-zinc-700; }
+  .skeleton { @apply rounded-md bg-zinc-100; background-image: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+}
+
+.leaflet-container { font-family: Inter, sans-serif; border-radius: 0.5rem; background: #e8f0fb; }
+.leaflet-tooltip { border-radius: 6px; border: 1px solid #e4e4e7; box-shadow: 0 4px 12px -4px rgba(24,24,27,.15); font-size: 12px; padding: 4px 8px; color: #18181b; }
+.leaflet-control-zoom, .leaflet-control-layers { border: 1px solid #e4e4e7 !important; border-radius: 8px !important; overflow: hidden; box-shadow: none !important; }
+.leaflet-control-zoom a { color: #27272a !important; }
+.num-marker, .map-label { background: transparent; border: none; }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 999px; background: linear-gradient(90deg, #2c86c8 var(--p, 50%), #e4e4e7 var(--p, 50%)); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; border-radius: 999px; background: #fff; border: 2px solid #2c86c8; box-shadow: 0 1px 2px rgba(0,0,0,.12); cursor: pointer; }
+input[type="range"]::-moz-range-thumb { height: 14px; width: 14px; border-radius: 999px; background: #fff; border: 1px solid #a1a1aa; cursor: pointer; }
+
+.page-enter { animation: fade .2s ease-out both; }
+.fade-in { animation: fade .2s ease-out both; }
+.pulse-dot { position: relative; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.toast-in { animation: slideIn .2s ease-out both; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.recharts-legend-item-text { color: #52525b !important; }
