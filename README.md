@@ -42,6 +42,9 @@ npm run dev                                         # http://localhost:5173
 **Production (serveur Node.js) :** `cd frontend && npm run build && npm start`, puis ouvrir http://localhost:3000.
 Express sert l'application compilée et relaie `/api` vers FastAPI ; l'adresse se règle avec `API_URL`.
 
+**Un seul conteneur (site + API) :** `docker build -t aeronav . && docker run -p 7860:7860 --env-file .env aeronav`, puis
+ouvrir http://localhost:7860. C'est la version déployée sur Hugging Face Spaces.
+
 ### Fonctionnement sans Neo4j
 
 Si Neo4j ne répond pas (arrêt, instance Aura en pause, coupure réseau, `.env` absent), l'API bascule sur un graphe

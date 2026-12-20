@@ -1,0 +1,13 @@
+# Versions utilisées pour produire les résultats publiés (matplotlib inutile en ligne)
+pandas==2.3.3
+numpy==2.4.3
+scipy==1.17.1
+networkx==3.6.1
+ortools==9.15.6755
+openap==2.6.2
+shapely==2.1.2
+neo4j==6.4.1
+requests==2.33.0
+fastapi==0.135.3
+pydantic==2.13.0
+uvicorn[standard]==0.44.0

@@ -10,7 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.routers import system, aircraft, network, itineraries, optimize, graph, validation
 
@@ -26,3 +27,18 @@ for r in (system, aircraft, network, itineraries, optimize, graph, validation):
 @app.exception_handler(RuntimeError)
 async def runtime_error(_: Request, exc: RuntimeError):
     return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+
+# Site compilé (frontend/dist) servi à la même adresse que l'API : déploiement en un seul conteneur.
+DIST = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+if DIST.is_dir():
+    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def site(path: str):
+        if path == "api" or path.startswith("api/"):
+            return JSONResponse(status_code=404, content={"detail": "Not Found"})
+        f = (DIST / path).resolve()
+        ok = path and f.is_file() and f.is_relative_to(DIST)
+        # index.html n'est pas mis en cache : il désigne les fichiers de la dernière version
+        return FileResponse(f) if ok else FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
