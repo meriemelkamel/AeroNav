@@ -1,25 +1,40 @@
 import { Link } from "react-router-dom";
-import {
-  ArrowRight, Plane, Route as RouteIcon, Clock3, Compass, Network, ShieldCheck, Database, Workflow, Cpu,
-  LayoutDashboard, MapPin, Scale, CloudSun, Waypoints, TrendingDown, Ban,
-} from "lucide-react";
+import { ArrowRight, Compass, Database, Workflow, Cpu, LayoutDashboard, TrendingDown, Ban } from "lucide-react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
 import { useMeta } from "../lib/meta";
 import { useSettings } from "../lib/settings";
 import { useAsync } from "../lib/useAsync";
 import { api } from "../lib/api";
-import { n0, n1 } from "../lib/format";
-import { Card, Stat, CountUp, ChartTooltip, CardHeader } from "../components/ui";
-import PageHero from "../components/PageHero";
+import { n1 } from "../lib/format";
+import { Card, Loading, ErrorBox, CountUp, ChartTooltip, CardHeader } from "../components/ui";
 
 const MODULES = [
-  { to: "/aircraft", icon: Plane, title: "Fiche avion", text: "Caractéristiques, règles, contraintes et aéroports compatibles." },
-  { to: "/routes", icon: RouteIcon, title: "Routage météo-optimal", text: "Plus court chemin multi-objectif sous contraintes, scénarios comparables." },
-  { to: "/rotation", icon: Clock3, title: "Vitesse et horaires", text: "Arbitrage vitesse, consommation et ponctualité sur une rotation." },
-  { to: "/circuit", icon: Compass, title: "Ordonnancement des escales", text: "Ordre et horaires d'un circuit sous fenêtres de temps." },
-  { to: "/graph", icon: Network, title: "Graphe de connaissances", text: "Schéma Neo4j, statistiques et requêtes Cypher." },
-  { to: "/validation", icon: ShieldCheck, title: "Validation", text: "Cas réalistes et intérêt du couplage graphe + RO." },
+  ["routes", "Routes", "Comparer les trajectoires selon la météo, le coût et la consommation sur le front de Pareto.", "module_routes_atlantic"],
+  ["rotation", "Rotation", "Ajuster la vitesse pour économiser du carburant et respecter les horaires et couvre-feux.", "module_rotation_airport"],
+  ["circuit", "Circuit", "Ordonner les escales en fonction des créneaux disponibles à chaque aéroport.", "module_circuit_mediterranean"],
 ];
+const RESOURCES = [
+  ["aircraft", "Avions", "Fiches techniques et aéroports compatibles", "fleet_aircraft_apron"],
+  ["graph", "Graphe", "Explorer les règles et les contraintes transmises aux solveurs"],
+  ["validation", "Validation", "Comparer les résultats avec et sans graphe", "validation_operations"],
+];
+
+function Entries({ items, compact = false }) {
+  return (
+    <div className={compact ? "entries resources" : "entries"}>
+      {items.map(([path, title, description, image]) => (
+        <Link key={path} to={`/${path}`} className="card">
+          {image && <img loading="lazy" alt="" src={`/images/aeronav/${image}.png`} />}
+          <div>
+            <h3>{title}<ArrowRight size={18} /></h3>
+            <p>{description}</p>
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 const STEPS = [
   { icon: Database, title: "Neo4j", text: "Avions, aéroports, routes, météo, règles, contraintes" },
   { icon: Workflow, title: "Cypher", text: "Extraction des données et des contraintes" },
@@ -44,26 +59,38 @@ export default function Home() {
 
   return (
     <>
-      <PageHero eyebrow="Graphe de connaissances et recherche opérationnelle"
-        title="Des trajectoires plus sûres, plus sobres et à l'heure"
-        subtitle="AeroNav croise les vents, les zones de conflit, les couvre-feux et les caractéristiques de chaque avion pour optimiser la route, la vitesse, les horaires et l'ordre des escales.">
-        <div className="flex shrink-0 items-center gap-2">
-          <Link to="/graph" className="btn-navy">Explorer le graphe</Link>
-          <Link to="/routes" className="btn-primary">Optimiser un vol <ArrowRight size={15} /></Link>
-        </div>
-      </PageHero>
-
-      <main className="space-y-5">
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Stat icon={MapPin} label="Aéroports réels" count={c.Airport} sub="OurAirports" />
-          <Stat icon={Scale} label="Règles / contraintes" value={<><CountUp value={c.Regulation} /> / <CountUp value={c.Constraint} /></>} sub="explicites dans Neo4j" tone="flame" />
-          <Stat icon={CloudSun} label="Zones météo" count={c.WeatherZone} sub={`${n0(c.WeatherScenario)} scénarios saisonniers`} tone="green" />
-          <Stat icon={Waypoints} label="Waypoints" count={c.Waypoint} sub="grille de navigation 1°" tone="navy" />
-        </div>
-
-        <div className="grid gap-5 lg:grid-cols-3">
+      <main className="dashboard">
+        <header className="flight">
+          <img src="/images/aeronav/hero_alpine_flight.png" fetchPriority="high" alt="" />
+          <h1>Optimiser la navigation aérienne</h1>
+          <p>La recherche opérationnelle intègre la météo et les règles de vol au calcul des trajectoires et des horaires.</p>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/routes" className="btn">Planifier une route <ArrowRight size={16} /></Link>
+            <Link to="/validation" className="btn">Voir la validation</Link>
+          </div>
+        </header>
+        <dl className="figures card">
+          {[
+            ["Aéroports", c.Airport], ["Avions", c.Aircraft], ["Réglementations", c.Regulation],
+            ["Contraintes", c.Constraint], ["Zones météo", c.WeatherZone], ["Points de passage", c.Waypoint],
+          ].map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd><CountUp value={value} /></dd></div>
+          ))}
+        </dl>
+        <section>
+          <h2>Planification des vols</h2>
+          <Entries items={MODULES} />
+        </section>
+        <section>
+          <h2>Données et validation</h2>
+          <Entries items={RESOURCES} compact />
+        </section>
+        <section>
+          <h2>Résultats de validation · {settings.season === "ete" ? "Été" : "Hiver"}</h2>
+          {val.loading ? <Loading /> : val.error ? <ErrorBox error={val.error} /> : (
+          <div className="grid gap-5 lg:grid-cols-3">
           <Card className="flex flex-col lg:col-span-2">
-            <CardHeader title="Carburant par vol : route la plus courte contre route météo-optimale" subtitle={`Validation, saison ${settings.season} (tonnes)`} />
+            <CardHeader title="Carburant par vol : route la plus courte contre route météo-optimale" subtitle={`Carburant en tonnes`} />
             <div className="min-h-[18rem] flex-1 px-3 pb-4">
               <ResponsiveContainer>
                 <BarChart data={chart} barGap={4}>
@@ -82,7 +109,7 @@ export default function Home() {
             <Card className="p-5">
               <p className="flex items-center gap-2 text-[0.8125rem] text-zinc-500"><TrendingDown size={15} />Paris-CDG → New York-JFK</p>
               <p className="mt-2 text-3xl font-semibold tracking-tight text-zinc-900">{jfk ? <CountUp value={jfk.gain_carb_pct} format={(v) => `${n1(v)} %`} /> : "—"}</p>
-              <p className="mt-1 text-sm text-zinc-500">de carburant avec la route météo-optimale</p>
+              <p className="mt-1 text-sm text-zinc-500">de carburant par rapport à la route la plus courte</p>
             </Card>
             <Card className="p-5">
               <p className="flex items-center gap-2 text-[0.8125rem] text-zinc-500"><Compass size={15} />Ordonnancement des escales</p>
@@ -91,29 +118,13 @@ export default function Home() {
             </Card>
             <Card className="p-5">
               <p className="flex items-center gap-2 text-[0.8125rem] text-zinc-500"><Ban size={15} />Sans le graphe</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-rose-600"><CountUp value={blindViol} /></p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-rose-600"><CountUp value={coup.length ? blindViol : null} /></p>
               <p className="mt-1 text-sm text-zinc-500">violations réglementaires produites par les mêmes solveurs privés des contraintes Neo4j</p>
             </Card>
           </div>
         </div>
 
-        <section>
-          <div className="mb-3 flex items-end justify-between">
-            <h2 className="text-sm font-semibold text-zinc-900">Modules</h2>
-            <p className="text-xs text-zinc-500">4 modèles de recherche opérationnelle couplés à Neo4j</p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {MODULES.map(({ to, icon: I, title, text }) => (
-              <Link key={to} to={to} className="card card-hover group flex items-start gap-3 p-4">
-                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-zinc-200 text-zinc-600"><I size={16} /></div>
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-zinc-900">{title}</p>
-                  <p className="mt-0.5 text-[0.8125rem] text-zinc-500">{text}</p>
-                </div>
-                <ArrowRight size={15} className="mt-1 text-zinc-300 transition-colors group-hover:text-zinc-900" />
-              </Link>
-            ))}
-          </div>
+          )}
         </section>
 
         <Card>
